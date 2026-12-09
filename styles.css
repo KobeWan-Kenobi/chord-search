@@ -1,0 +1,13 @@
+/* 
+Color palette for ChordSearch app
+#c97617 - yellow-orange ochre
+#eebf9c - light peach
+#ffe3c3 - light cream
+*/
+@import url("https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap");
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: "TikTok Sans", sans-serif;
+}
