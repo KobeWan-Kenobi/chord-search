@@ -13,17 +13,33 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#search">Search</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
-    <header>
-      <h1>
-        <i class="fa-solid fa-guitar" style="color: #dbb732"></i> ChordSearch
-      </h1>
-    </header>
+    <section id="landing">
+      <nav>
+        <div class="nav__container">
+          <h1>
+            <i class="fa-solid fa-guitar" style="color: #dbb732"></i>
+            ChordSearch
+          </h1>
+          <ul class="nav__links">
+            <li><a class="nav__link" href="#home">Home</a></li>
+            <li><a class="nav__link" href="#search">Search</a></li>
+            <li><a class="nav__link" href="#about">About</a></li>
+          </ul>
+        </div>
+      </nav>
+      <header>
+        <div class="header__container">
+          <h1 class="header__title orange">Welcome to ChordSearch</h1>
+          <a href="#search" class="btn">Get Started</a>
+          <figure class="header__img--container">
+            <img
+              src="./assets/undraw_compose-music_9403.svg"
+              alt="Musician standing and playing guitar"
+              class="header__img"
+            />
+          </figure>
+        </div>
+      </header>
+    </section>
   </body>
 </html>
