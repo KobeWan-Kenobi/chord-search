@@ -31,11 +31,16 @@ img {
   color: #d97e38;
 }
 /* NAVIGATION */
+nav {
+  background-color: #ffe3c3;
+}
 .nav__container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .nav__links {
@@ -107,3 +112,5 @@ header {
   padding: 16px;
   border-radius: 32px;
 }
+
+/* TODO: CHANGE GUITAR ICON COLOR AND UNDRAW IMG GUITAR COLOR */
