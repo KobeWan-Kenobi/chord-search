@@ -30,6 +30,11 @@ img {
 .orange {
   color: #d97e38;
 }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+}
 /* NAVIGATION */
 nav {
   background-color: #ffe3c3;
@@ -113,4 +118,11 @@ header {
   border-radius: 32px;
 }
 
-/* TODO: CHANGE GUITAR ICON COLOR AND UNDRAW IMG GUITAR COLOR */
+.fret-board__wrapper {
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}

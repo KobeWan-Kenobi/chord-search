@@ -4,27 +4,51 @@ async function fetchChords() {
   const res = await fetch("https://openguitarchords.com/data/chords.json");
 
   const results = await res.json();
+  console.log(results.chords);
   return results.chords;
 }
 
 async function searchChord(chordSymbol) {
   const chords = await chordsPromise;
   const chord = chords.find((c) => c.symbol == chordSymbol);
+  console.log(chord);
   return chord;
 }
 
 async function displayChord(chordSymbol) {
   const chord = await searchChord(chordSymbol);
-  const chordContainer = document.querySelector(".chord__container");
-  chordContainer.innerHTML = `
-    <h2>${chord.symbol}</h2>
-    <p>${chord.fingering}</p>
-    <p>${chord.notes.join(", ")}</p>
-  `;
+  const chordContainer = document.querySelector(".fret-board__wrapper");
+  chordContainer.innerHTML = "";
+  const fretBoard = createFretBoard(chord.fingers, chord.frets, chord.name);
+  chordContainer.appendChild(fretBoard);
+}
+/* features to add:
+   1) barre chords,
+   2) barre chords past 3rd fret need a reference fret, so fingers don't go out of the diagram
+   3) 
+*/
+function createFretBoard(fingers, frets, chordName) {
+  let fretBoard = document.createElement("fret-board");
+  fretBoard.setAttribute("chord", chordName);
+  for (let i = 0; i < 6; i++) {
+    let stringNote = document.createElement("string-note");
+    stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
+    if (frets[i] === "x") {
+      stringNote.setAttribute("mute", true);
+    } else if (frets[i] === 0) {
+      stringNote.setAttribute("open", true);
+    } else if (frets[i] != "0") {
+      console.log(frets[i]);
+      stringNote.setAttribute("finger", fingers[i]);
+      stringNote.setAttribute("fret", frets[i]);
+    }
+    fretBoard.appendChild(stringNote);
+  }
+  return fretBoard;
 }
 
 async function main() {
-  await displayChord("Cmaj7");
+  await displayChord("Am7");
 }
 
 main();
