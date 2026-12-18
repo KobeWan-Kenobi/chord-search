@@ -50,7 +50,7 @@ function createFretBoard(fingers, frets, chordName) {
 }
 
 async function main() {
-  await displayChord("D");
+  await displayChord("F");
 }
 
 main();
