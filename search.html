@@ -28,74 +28,23 @@
       </div>
     </nav>
     <main>
-      <div class="container">
-        <div class="fret-boards">
-          <div class="fret-board__wrapper">
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
-            <fret-board frets="4" strings="6" chord="C Major">
-              <string-note string="6" mute></string-note>
-              <string-note string="5" fret="3" finger="3"></string-note>
-              <string-note string="4" fret="2" finger="2"></string-note>
-              <string-note string="3" open></string-note>
-              <string-note string="2" fret="1" finger="1"></string-note>
-              <string-note string="1" open></string-note>
-            </fret-board>
+      <section id="search">
+        <div class="search__container">
+          <h1 class="search__title">Pick a Chord. Any Chord.</h1>
+          <div class="search-box__wrapper">
+            <input
+              type="text"
+              name="chord"
+              id="search__text--input"
+              placeholder="Ex: C, Cm, Cm7 "
+            />
+            <button class="search-box__button--inside">Get&nbsp;Started</button>
           </div>
+        </div>
+      </section>
+      <div class="fret-boards__container">
+        <div class="fret-boards">
+          <div class="fret-board__wrapper"></div>
         </div>
       </div>
     </main>

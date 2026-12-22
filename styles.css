@@ -30,7 +30,9 @@ img {
 .orange {
   color: #d97e38;
 }
-.container {
+.container,
+.search__container,
+.fret-boards__container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 32px;
@@ -97,7 +99,8 @@ header {
     100vh - 84px - 100px - 394.15px
   ); /* minus nav and footer and about heights */
 }
-.header__title {
+.header__title,
+.search__title {
   font-size: 64px;
   margin-bottom: 32px;
 }
@@ -227,4 +230,46 @@ footer {
   color: white;
   font-weight: 500;
   font-size: 20px;
+}
+
+/* SEARCH STYLES */
+
+#search {
+  background-color: #ffe3c3;
+}
+
+.search__container {
+  padding: 64px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-box__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 50%;
+}
+
+#search__text--input {
+  border: solid lightgray 2px;
+  border-radius: 36px;
+  width: 90%;
+  font-size: 16px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  padding-left: 16px;
+  padding-right: 36%;
+  transition: border-color 300ms ease;
+}
+
+.search-box__button--inside {
+  width: 33%;
+  position: absolute;
+  border-radius: 32px;
+  top: 8px;
+  bottom: 8px;
+  left: calc(100% - 10% - 33% - 1.5%);
 }
