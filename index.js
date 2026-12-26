@@ -1,5 +1,3 @@
-const chordsPromise = fetchChords();
-
 async function fetchChords() {
   const res = await fetch("https://openguitarchords.com/data/chords.json");
 
@@ -9,17 +7,19 @@ async function fetchChords() {
 }
 
 async function searchChord(chordSymbol) {
-  const chords = await chordsPromise;
-  const chord = chords.find((c) => c.symbol == chordSymbol);
+  const chord = chordSymbol.find((c) => c.symbol == chordSymbol);
   console.log(chord);
   return chord;
 }
 
-async function displayChord(chordSymbol) {
-  const chord = await searchChord(chordSymbol);
+async function displayChord(chordEntry) {
   const chordContainer = document.querySelector(".fret-board__wrapper");
   chordContainer.innerHTML = "";
-  const fretBoard = createFretBoard(chord.fingers, chord.frets, chord.name);
+  const fretBoard = createFretBoard(
+    chordEntry.fingers,
+    chordEntry.frets,
+    chordEntry.name,
+  );
   chordContainer.appendChild(fretBoard);
 }
 /* features to add:
@@ -27,6 +27,15 @@ async function displayChord(chordSymbol) {
    2) barre chords past 3rd fret need a reference fret, so fingers don't go out of the diagram
    3) 
 */
+
+async function displayMultipleChords(chordArray) {
+  console.log("displayMultipleChords()");
+  console.log("displayMultipleChords() chordArray: ", chordArray);
+  chordArray.forEach((chord) => {
+    displayChord(chord);
+    console.log("displayChord()");
+  });
+}
 function createFretBoard(fingers, frets, chordName) {
   let fretBoard = document.createElement("fret-board");
   fretBoard.setAttribute("chord", chordName);
@@ -54,6 +63,10 @@ function onSearchChange(event) {
   displayChord(event.target.value);
 }
 
-async function main() {}
+async function main() {
+  const chordsPromise = await fetchChords();
+  const chordResults = await chordsPromise;
+  displayMultipleChords(chordResults);
+}
 
 main();
