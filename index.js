@@ -33,7 +33,7 @@ async function displayMultipleChords(chordArray) {
   console.log("displayMultipleChords() chordArray: ", chordArray);
   chordArray.forEach((chord) => {
     displayChord(chord);
-    console.log("displayChord()");
+    console.log(`displayChord(${chord.name})`);
   });
 }
 function createFretBoard(fingers, frets, chordName) {
@@ -49,7 +49,6 @@ function createFretBoard(fingers, frets, chordName) {
     } else if (frets[i] === 0) {
       stringNote.setAttribute("open", true);
     } else if (frets[i] != 0) {
-      console.log(frets[i]);
       stringNote.setAttribute("finger", fingers[i]);
       stringNote.setAttribute("fret", frets[i]);
     }
