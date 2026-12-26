@@ -49,8 +49,11 @@ function createFretBoard(fingers, frets, chordName) {
   return fretBoard;
 }
 
-async function main() {
-  await displayChord("F");
+function onSearchChange(event) {
+  const chordQuery = event.target.value;
+  displayChord(event.target.value);
 }
+
+async function main() {}
 
 main();

@@ -256,7 +256,7 @@ footer {
 #search__text--input {
   border: solid lightgray 2px;
   border-radius: 36px;
-  width: 90%;
+  width: 100%;
   font-size: 16px;
   padding-top: 24px;
   padding-bottom: 24px;
@@ -266,10 +266,10 @@ footer {
 }
 
 .search-box__button--inside {
-  width: 33%;
+  width: 25%;
   position: absolute;
   border-radius: 32px;
   top: 8px;
   bottom: 8px;
-  left: calc(100% - 10% - 33% - 1.5%);
+  left: calc(100% - 25% - 1.5%); /* minus width of button and some space*/
 }
