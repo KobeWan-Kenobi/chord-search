@@ -8,19 +8,20 @@ async function fetchChords() {
 
 async function searchChord(chordSymbol) {
   const chord = chordSymbol.find((c) => c.symbol == chordSymbol);
-  console.log(chord);
   return chord;
 }
 
-async function displayChord(chordEntry) {
+async function showAllChords(chordArray) {
   const chordContainer = document.querySelector(".fret-board__wrapper");
-  chordContainer.innerHTML = "";
-  const fretBoard = createFretBoard(
-    chordEntry.fingers,
-    chordEntry.frets,
-    chordEntry.name,
-  );
-  chordContainer.appendChild(fretBoard);
+  chordArray.forEach((chord) => {
+    const fretBoardHtml = createFretBoardHtml(
+      chord.fingers,
+      chord.frets,
+      chord.name,
+    );
+    console.log("fretBoardHtml: ", fretBoardHtml);
+    chordContainer.append(fretBoardHtml);
+  });
 }
 /* features to add:
    1) barre chords,
@@ -28,17 +29,9 @@ async function displayChord(chordEntry) {
    3) 
 */
 
-async function displayMultipleChords(chordArray) {
-  console.log("displayMultipleChords()");
-  console.log("displayMultipleChords() chordArray: ", chordArray);
-  chordArray.forEach((chord) => {
-    displayChord(chord);
-    console.log(`displayChord(${chord.name})`);
-  });
-}
-function createFretBoard(fingers, frets, chordName) {
-  let fretBoard = document.createElement("fret-board");
-  fretBoard.setAttribute("chord", chordName);
+function createFretBoardHtml(fingers, frets, chordName) {
+  let fretBoardHtml = document.createElement("fret-board");
+  fretBoardHtml.setAttribute("chord", chordName);
   for (let i = 0; i < 6; i++) {
     let stringNote = document.createElement("string-note");
     stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
@@ -52,9 +45,9 @@ function createFretBoard(fingers, frets, chordName) {
       stringNote.setAttribute("finger", fingers[i]);
       stringNote.setAttribute("fret", frets[i]);
     }
-    fretBoard.appendChild(stringNote);
+    fretBoardHtml.appendChild(stringNote);
   }
-  return fretBoard;
+  return fretBoardHtml;
 }
 
 function onSearchChange(event) {
@@ -65,7 +58,7 @@ function onSearchChange(event) {
 async function main() {
   const chordsPromise = await fetchChords();
   const chordResults = await chordsPromise;
-  displayMultipleChords(chordResults);
+  showAllChords(chordResults);
 }
 
 main();
