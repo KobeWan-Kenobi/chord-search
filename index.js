@@ -13,7 +13,12 @@ async function searchChord(chordSymbol) {
 async function showAllChords(chordArray) {
   const chordContainer = document.querySelector(".fret-board__wrapper");
   chordArray.forEach((chord) => {
-    const fretBoardHtml = createFretBoardHtml(chord);
+    let fretBoardHtml = undefined;
+    if (chord.barres.length > 0) {
+      fretBoardHtml = createBarreFretBoardHtml(chord);
+    } else {
+      fretBoardHtml = createOpenFretBoardHtml(chord);
+    }
     chordContainer.append(fretBoardHtml);
   });
 }
@@ -25,12 +30,17 @@ async function showAllChords(chordArray) {
 async function showSingleChord(chord) {
   const chordContainer = document.querySelector(".fret-board__wrapper");
   chordContainer.innerHTML = "";
+  let fretBoardHtml = undefined;
+  console.log("showSingleChord(chord): ", chord);
+  if (chord.barres.length > 0) {
+    fretBoardHtml = createBarreFretBoardHtml(chord);
+  } else {
+    fretBoardHtml = createOpenFretBoardHtml(chord);
+  }
   console.log(chord);
-  const fretBoardHtml = createFretBoardHtml(chord);
-  console.log("showSingleChord fretBoardHtml: ", fretBoardHtml);
   chordContainer.append(fretBoardHtml);
 }
-function createFretBoardHtmlOld(chord) {
+function createOpenFretBoardHtml(chord) {
   const fingers = chord.fingers;
   const frets = chord.frets;
   const name = chord.name;
@@ -54,41 +64,53 @@ function createFretBoardHtmlOld(chord) {
   return fretBoardHtml;
 }
 
-function createFretBoardHtml(chord) {
+function createBarreFretBoardHtml(chord) {
   const fingers = chord.fingers;
   const frets = chord.frets;
   const name = chord.name;
   let fretBoardHtml = document.createElement("fret-board");
   fretBoardHtml.setAttribute("chord", name);
-  let containsBarre = false;
-  let barreLength = 0;
-  if (chord.barres.length != 0) {
-    containsBarre = true;
-    barreLength = chord.barres[0].to - chord.barres[0].from + 1;
-  }
-
+  let barre = chord.barres[0]; // assumes there's only one barre in the chord
+  let barreLength = barre.to - barre.from + 1;
+  barre.fulfilled = false;
   for (let i = 0; i < 6; i++) {
-    let stringNote = document.createElement("string-note");
-    stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
+    let stringNote = undefined;
 
     // frets can be muted(x), open(0), or fretted (!= 0)
     // check for barres
 
-    if (frets[i] === "x") {
+    // create new barre if there's a barre on the current fret
+    if (barre && frets[i] === barre.fret && !barre.fulfilled) {
+      stringNote = document.createElement("string-note");
+      stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
+
+      stringNote.setAttribute("barre", barreLength);
+      stringNote.setAttribute("fret", frets[i]);
+      stringNote.setAttribute("finger", fingers[i]);
+      barre.fulfilled = true;
+    } else if (frets[i] === "x") {
+      stringNote = document.createElement("string-note");
+      stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
       stringNote.setAttribute("mute", true);
     } else if (frets[i] === 0) {
+      stringNote = document.createElement("string-note");
+      stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
       stringNote.setAttribute("open", true);
-    } else if (frets[i] != 0) {
+    } else if (frets[i] != barre.fret) {
+      stringNote = document.createElement("string-note");
+      stringNote.setAttribute("string", 6 - i); // Strings are numbered from 6 (low E) to 1 (high E)
       stringNote.setAttribute("finger", fingers[i]);
       stringNote.setAttribute("fret", frets[i]);
     }
-    fretBoardHtml.appendChild(stringNote);
+
+    if (stringNote) {
+      fretBoardHtml.appendChild(stringNote);
+    }
   }
   return fretBoardHtml;
 }
 async function onSearchChange(event) {
   const chordEntry = await searchChord(event.target.value);
-  console.log("chordEntry: ", chordEntry);
   showSingleChord(chordEntry);
 }
 let chordResults = [];
