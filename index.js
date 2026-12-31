@@ -10,8 +10,14 @@ async function searchChord(chordSymbol) {
   return chord;
 }
 
-async function showAllChords(chordArray) {
+async function filterChord(chordRoot) {
+  const chords = chordResults.filter((c) => c.root == chordRoot);
+  return chords;
+}
+
+async function showMultipleChords(chordArray) {
   const chordContainer = document.querySelector(".fret-board__wrapper");
+  chordContainer.innerHTML = ""; // clear out old chords
   chordArray.forEach((chord) => {
     let fretBoardHtml = undefined;
     if (chord.barres.length > 0) {
@@ -22,11 +28,7 @@ async function showAllChords(chordArray) {
     chordContainer.append(fretBoardHtml);
   });
 }
-/* features to add:
-   1) barre chords,
-   2) barre chords past 3rd fret need a reference fret, so fingers don't go out of the diagram
-   3) 
-*/
+
 async function showSingleChord(chord) {
   const chordContainer = document.querySelector(".fret-board__wrapper");
   chordContainer.innerHTML = "";
@@ -155,14 +157,14 @@ function createBarreFretBoardHtml(chord) {
   return fretBoardHtml;
 }
 async function onSearchChange(event) {
-  const chordEntry = await searchChord(event.target.value);
-  showSingleChord(chordEntry);
+  const chordEntry = await filterChord(event.target.value);
+  showMultipleChords(chordEntry);
 }
 let chordResults = [];
 async function main() {
   const chordsPromise = await fetchChords();
   chordResults = await chordsPromise;
-  showAllChords(chordResults);
+  showMultipleChords(chordResults);
 }
 
 main();
